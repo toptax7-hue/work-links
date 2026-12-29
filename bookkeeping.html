@@ -29,7 +29,7 @@ h2{margin:0 8px 12px;font:700 26px/1.1 "Inter Tight","Noto Sans KR",sans-serif}
 #books{--n:5;background:var(--audit)}
 #insurance{--n:5;background:var(--tax)}
 #lookup{--n:4;background:var(--cons)}
-#admin{--n:4;background:var(--admin)}
+#admin{--n:3;background:var(--admin)}
 a{display:block;padding:12px 8px;border-radius:14px;color:inherit;text-decoration:none;text-align:center}
 a:hover{background:var(--hover)}
 a:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
@@ -56,7 +56,6 @@ const groups = [
   ['admin', 'Admin', [
     ['사내 ERP', '업무 시스템', 'https://erp.samdukcpa.co.kr/erp/venture/vc_erplogin_mvpc_new.jsp', 'grid'],
     ['다음 메일', '받은메일함', 'https://mail.daum.net/top/INBOX', 'mail'],
-    ['구글 캘린더', '이번 달 일정', 'https://calendar.google.com/calendar/u/0/r/month', 'calendar'],
     ['OneDrive', '내 파일', 'https://onedrive.live.com/my', 'cloud'],
   ]],
   ['books', '기장·세금신고', [
@@ -89,7 +88,6 @@ const icons = {
   doc: '<path d="M19 3H7v26h18V9zM19 3v6h6M11 15h10M11 20h10M11 25h5"/>',
   book: '<path d="M16 8c-3-3-8-3-13-2v19c5-1 10-1 13 2 3-3 8-3 13-2V6c-5-1-10-1-13 2zM16 8v19M7 12h5M7 17h5M20 12h5M20 17h5"/>',
   mail: '<rect x="3" y="6" width="26" height="20" rx="3"/><path d="m4 9 12 9 12-9"/>',
-  calendar: '<rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 13h24M10 3v6M22 3v6M10 18h.01M16 18h.01M22 18h.01M10 23h.01M16 23h.01"/>',
   cloud: '<path d="M9 25a6 6 0 0 1-1-12 9 9 0 0 1 17 2 5 5 0 0 1 0 10z"/>',
   search: '<path d="M20 28H7V4h13l6 6v4M20 4v6h6M11 14h7M11 19h4"/><circle cx="22" cy="21" r="5"/><path d="m26 25 4 4"/>',
   building: '<path d="M5 28V5h13v23M18 12h9v16M2 28h28M9 10h5M9 15h5M9 20h5M22 17h1M22 22h1"/>',
