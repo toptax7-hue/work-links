@@ -28,7 +28,7 @@ h2{margin:0 8px 12px;font:700 26px/1.1 "Inter Tight","Noto Sans KR",sans-serif}
 .links{display:grid;gap:4px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 #audit{--n:5;background:var(--audit)}
 #tax{--n:2;background:var(--tax)}
-#ai{--n:3;background:var(--ai)}
+#ai{--n:4;background:var(--ai)}
 #consulting{--n:3;background:var(--cons)}
 #admin{--n:6;background:var(--admin)}
 a{display:block;padding:12px 8px;border-radius:14px;color:inherit;text-decoration:none;text-align:center}
@@ -80,6 +80,7 @@ const groups = [
     ['젠스파크', 'Genspark 앱', gensparkUrl, 'spark'],
     ['클로드', 'Claude 앱', claudeUrl, 'claude'],
     ['Slack', '업무 메신저', 'https://app.slack.com/client', 'slack'],
+    ['노션', 'Notion 앱', 'https://www.notion.so/', 'note'],
   ]],
   ['consulting', 'Consulting', [
     ['희망리턴패키지', '소상공인시장진흥공단', 'https://www.sbiz.or.kr/nhrp/main.do', 'store'],
@@ -88,6 +89,7 @@ const groups = [
   ]],
 ];
 const icons = {
+  note: '<rect x="5" y="4" width="22" height="24" rx="3"/><path d="M12 22V10l8 12V10"/>',
   slack: '<path d="M12 4v24M20 4v24M4 12h24M4 20h24"/>',
   book: '<path d="M16 8c-3-3-8-3-13-2v19c5-1 10-1 13 2 3-3 8-3 13-2V6c-5-1-10-1-13 2zM16 8v19M7 12h5M7 17h5M20 12h5M20 17h5"/>',
   mail: '<rect x="3" y="6" width="26" height="20" rx="3"/><path d="m4 9 12 9 12-9"/>',
