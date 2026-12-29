@@ -29,7 +29,7 @@ h2{margin:0 8px 12px;font:700 26px/1.1 "Inter Tight","Noto Sans KR",sans-serif}
 #books{--n:5;background:var(--audit)}
 #insurance{--n:5;background:var(--tax)}
 #lookup{--n:4;background:var(--cons)}
-#admin{--n:3;background:var(--admin)}
+#admin{--n:4;background:var(--admin)}
 a{display:block;padding:12px 8px;border-radius:14px;color:inherit;text-decoration:none;text-align:center}
 a:hover{background:var(--hover)}
 a:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
@@ -39,7 +39,7 @@ svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 b,small{display:block}b{font-weight:700;line-height:1.35}
 small{margin-top:4px;font-size:14px;line-height:1.4;color:var(--sub)}
 #admin small{color:inherit}
-@media(max-width:820px){#books,#insurance{--n:3}}
+@media(max-width:820px){#admin,#books,#insurance{--n:3}}
 @media(max-width:480px){#admin,#books,#insurance,#lookup{--n:2}}
 @media(prefers-reduced-motion:reduce){.icon{transition:none}a:hover .icon{transform:none}}
 </style>
@@ -54,9 +54,10 @@ small{margin-top:4px;font-size:14px;line-height:1.4;color:var(--sub)}
 // 사이트를 추가하려면 아래 목록에 [이름, 설명, 주소, 아이콘] 한 줄을 넣는다.
 const groups = [
   ['admin', 'Admin', [
-    ['사내 ERP', '업무 시스템', 'https://erp.samdukcpa.co.kr/erp/venture/vc_erplogin_mvpc_new.jsp', 'grid'],
+    ['사내 ERP', '★(중요)<wbr>근태기록★', 'https://erp.samdukcpa.co.kr/erp/venture/vc_erplogin_mvpc_new.jsp', 'grid'],
     ['다음 메일', '받은메일함', 'https://mail.daum.net/top/INBOX', 'mail'],
     ['OneDrive', '내 파일', 'https://onedrive.live.com/my', 'cloud'],
+    ['카카오 비즈니스', '비즈니스 대시보드', 'https://biz-auth.kakao.com/account/kakao-account-auth?after=https%3A%2F%2Fbusiness.kakao.com%2Fspace%2F426267%2Fdashboard&from=KAKAO_FOR_BUSINESS&accessType=newService', 'chat'],
   ]],
   ['books', '기장·세금신고', [
     ['위하고 T', '수임처 회계·세무', 'https://www.wehago.com/#/main', 'calc'],
@@ -80,6 +81,7 @@ const groups = [
   ]],
 ];
 const icons = {
+  chat: '<path d="M16 5c7 0 13 4 13 10s-6 10-13 10l-7 5 1-6c-4-2-7-5-7-9C3 9 9 5 16 5zM10 15h.01M16 15h.01M22 15h.01"/>',
   card: '<rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 13h26M8 20h6"/>',
   heart: '<path d="M16 27C8 21 3 17 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 6-5 10-13 16zM16 12v8M12 16h8"/>',
   umbrella: '<path d="M3 17a13 13 0 0 1 26 0zM16 4V2M16 17v9a3 3 0 0 0 6 0"/>',
