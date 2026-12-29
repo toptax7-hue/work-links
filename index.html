@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>내 업무 대시보드</title>
+<title>감사부 Dash Board</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon-192.png">
@@ -29,7 +29,7 @@ h2{margin:0 8px 12px;font:700 26px/1.1 "Inter Tight","Noto Sans KR",sans-serif}
 #audit{--n:5;background:var(--audit)}
 #tax{--n:2;grid-column:span 2;background:var(--tax)}
 #consulting{--n:3;grid-column:span 3;background:var(--cons)}
-#admin{--n:7;background:var(--admin)}
+#admin{--n:8;background:var(--admin)}
 a{display:block;padding:12px 8px;border-radius:14px;color:inherit;text-decoration:none;text-align:center}
 a:hover{background:var(--hover)}
 a:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
@@ -46,18 +46,18 @@ small{margin-top:4px;font-size:14px;line-height:1.4;color:var(--sub)}
 </head>
 <body>
 <div class="wrap">
-<header><h1>내 업무 대시보드</h1><p id="today"></p></header>
+<header><h1>감사부 Dash Board</h1><p id="today"></p></header>
 <main id="board"></main>
 </div>
 <script>
 {
 // 사이트를 추가하려면 아래 목록에 [이름, 설명, 주소, 아이콘] 한 줄을 넣는다.
-// 앱 실행 주소(claude://, gensparkaio://)는 PC 파일에서만 쓰고, 웹 페이지에서는 각 웹사이트로 연결한다.
-const local = location.protocol === 'file:';
-const claudeUrl = local ? 'claude://claude.ai/new' : 'https://claude.ai/new';
-const gensparkUrl = local ? 'gensparkaio://' : 'https://www.genspark.ai/';
+const claudeUrl = 'https://claude.ai/new';
+const gensparkUrl = 'https://www.genspark.ai/';
+const booksUrl = 'bookkeeping.html';
 const groups = [
   ['admin', 'Admin', [
+    ['기장부 Dash Board', '기장부로 이동', booksUrl, 'book'],
     ['사내 ERP', '업무 시스템', 'https://erp.samdukcpa.co.kr/erp/venture/vc_erplogin_mvpc_new.jsp', 'grid'],
     ['다음 메일', '받은메일함', 'https://mail.daum.net/top/INBOX', 'mail'],
     ['구글 캘린더', '이번 달 일정', 'https://calendar.google.com/calendar/u/0/r/month', 'calendar'],
@@ -84,6 +84,7 @@ const groups = [
   ]],
 ];
 const icons = {
+  book: '<path d="M16 8c-3-3-8-3-13-2v19c5-1 10-1 13 2 3-3 8-3 13-2V6c-5-1-10-1-13 2zM16 8v19M7 12h5M7 17h5M20 12h5M20 17h5"/>',
   mail: '<rect x="3" y="6" width="26" height="20" rx="3"/><path d="m4 9 12 9 12-9"/>',
   calendar: '<rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 13h24M10 3v6M22 3v6M10 18h.01M16 18h.01M22 18h.01M10 23h.01M16 23h.01"/>',
   cloud: '<path d="M9 25a6 6 0 0 1-1-12 9 9 0 0 1 17 2 5 5 0 0 1 0 10z"/>',
@@ -105,7 +106,7 @@ const icons = {
 document.getElementById('board').innerHTML = groups.map(([id, title, links]) =>
   `<section id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${title}</h2><div class="links">` +
   links.map(([name, desc, url, icon]) =>
-    `<a href="${url.replace(/&/g, '&amp;')}" target="_blank" rel="noopener noreferrer"><span class="icon"><svg viewBox="0 0 32 32" aria-hidden="true">${icons[icon]}</svg></span><span><b>${name}</b><small>${desc}</small></span></a>`
+    `<a href="${url.replace(/&/g, '&amp;')}" ${url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}><span class="icon"><svg viewBox="0 0 32 32" aria-hidden="true">${icons[icon]}</svg></span><span><b>${name}</b><small>${desc}</small></span></a>`
   ).join('') + '</div></section>').join('');
 document.getElementById('today').textContent = new Intl.DateTimeFormat('ko-KR', {dateStyle: 'full'}).format(new Date());
 }
